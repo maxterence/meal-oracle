@@ -404,25 +404,29 @@
     return `<svg class="card-emblem-svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">${medallionBackdrop(card)}${dishGlyph(card)}</svg>`;
   }
 
+  let backSeq = 0;
+
   function renderCardBackSVG() {
+    backSeq += 1;
+    const gradId = `foil-grad-${backSeq}`;
     return `
-      <svg class="card-back-svg" viewBox="0 0 140 210" aria-hidden="true">
+      <svg class="card-back-svg" viewBox="0 0 140 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
-          <linearGradient id="foil-grad" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#f2d68d"/>
             <stop offset="48%" stop-color="#c99f4f"/>
             <stop offset="100%" stop-color="#f3dca0"/>
           </linearGradient>
         </defs>
-        <rect x="6" y="6" width="128" height="198" rx="10" fill="none" stroke="url(#foil-grad)" stroke-width="1.6"/>
-        <rect x="12" y="12" width="116" height="186" rx="7" fill="none" stroke="url(#foil-grad)" stroke-width="0.7" opacity="0.75"/>
-        <path d="M12 28 L28 12 M128 28 L112 12 M12 182 L28 198 M128 182 L112 198" stroke="url(#foil-grad)" stroke-width="1"/>
-        <circle cx="70" cy="105" r="40" fill="none" stroke="url(#foil-grad)" stroke-width="1.1"/>
-        <circle cx="70" cy="105" r="32" fill="none" stroke="url(#foil-grad)" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
-        <path d="M70 54 L84 105 L70 156 L56 105 Z" fill="none" stroke="url(#foil-grad)" stroke-width="1.1"/>
-        <path d="M26 105 L70 91 L114 105 L70 119 Z" fill="none" stroke="url(#foil-grad)" stroke-width="0.9" opacity="0.82"/>
+        <rect x="6" y="6" width="128" height="198" rx="10" fill="none" stroke="url(#${gradId})" stroke-width="1.6"/>
+        <rect x="12" y="12" width="116" height="186" rx="7" fill="none" stroke="url(#${gradId})" stroke-width="0.7" opacity="0.75"/>
+        <path d="M12 28 L28 12 M128 28 L112 12 M12 182 L28 198 M128 182 L112 198" stroke="url(#${gradId})" stroke-width="1"/>
+        <circle cx="70" cy="105" r="40" fill="none" stroke="url(#${gradId})" stroke-width="1.1"/>
+        <circle cx="70" cy="105" r="32" fill="none" stroke="url(#${gradId})" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
+        <path d="M70 54 L84 105 L70 156 L56 105 Z" fill="none" stroke="url(#${gradId})" stroke-width="1.1"/>
+        <path d="M26 105 L70 91 L114 105 L70 119 Z" fill="none" stroke="url(#${gradId})" stroke-width="0.9" opacity="0.82"/>
         <!-- Crescent moon + rising steam icon -->
-        <path d="M75 90 A16 16 0 1 0 75 120 A12 12 0 1 1 75 90 Z" fill="url(#foil-grad)" opacity="0.92"/>
+        <path d="M75 90 A16 16 0 1 0 75 120 A12 12 0 1 1 75 90 Z" fill="url(#${gradId})" opacity="0.92"/>
         ${spark(70, 34, 5, '#e8c77b')}
         ${spark(70, 176, 5, '#e8c77b')}
         ${spark(31, 66, 2.8, '#e8c77b')}

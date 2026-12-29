@@ -152,8 +152,9 @@
       btn.className = 'fan-card';
       btn.setAttribute('aria-label', `抽取第 ${i + 1} 张牌`);
       const spreadIdx = i - (FAN_COUNT - 1) / 2;
-      btn.style.setProperty('--angle', `${spreadIdx * 8.5}deg`);
-      btn.style.setProperty('--lift', `${Math.abs(spreadIdx) * 3.5}px`);
+      btn.style.setProperty('--fx', `${spreadIdx * 36}px`);
+      btn.style.setProperty('--angle', `${spreadIdx * 6.5}deg`);
+      btn.style.setProperty('--lift', `${Math.abs(spreadIdx) * 4.5}px`);
       btn.style.zIndex = String(i + 1);
       btn.innerHTML = backSVG;
       btn.addEventListener('click', () => onPickFanCard(i, btn));
@@ -163,7 +164,8 @@
 
   function renderFilterBar() {
     els.filterBar.innerHTML = '';
-    const locked = state.phase === 'shuffling' || state.phase === 'picking';
+    const locked =
+      state.phase === 'shuffling' || state.phase === 'picking' || state.phase === 'revealing';
     for (const filter of Cards.FILTERS) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -231,6 +233,7 @@
     state.verdict = null;
 
     resetSlots();
+    els.revealSigil.hidden = true;
     els.summaryBanner.hidden = true;
     els.revealAllBtn.hidden = true;
     els.shuffleBtn.hidden = false;
@@ -283,6 +286,7 @@
       later(() => {
         els.fanSpread.classList.remove('is-active');
         els.deckStage.classList.add('is-hidden');
+        els.revealSigil.hidden = false;
         els.shuffleBtn.hidden = true;
         els.revealAllBtn.hidden = false;
         els.revealAllBtn.disabled = false;
@@ -305,7 +309,7 @@
     btn.dataset.cat = cat;
     btn.innerHTML = `
       <div class="card-face card-back">${Art.renderCardBackSVG()}</div>
-      <div class="card-face card-front" data-rarity="${card.rarity}">
+      <div class="card-face card-front" data-rarity="${card.rarity}" aria-hidden="true">
         <div class="card-meta-top">
           <span>${SLOT_LABEL[cat]}</span>
           <span>${card.numeral}</span>
@@ -315,6 +319,14 @@
         <span class="card-rarity-seal" data-rarity="${card.rarity}">${rarityInfo.label}</span>
       </div>
     `;
+    btn.addEventListener(
+      'animationend',
+      () => {
+        btn.classList.remove('is-entering');
+      },
+      { once: true },
+    );
+    later(() => btn.classList.remove('is-entering'), 460);
     btn.addEventListener('click', () => {
       if (state.phase === 'revealing' && !state.revealed[cat]) {
         revealCard(cat);
@@ -330,7 +342,10 @@
     for (const cat of SLOT_ORDER) {
       if (!state.revealed[cat]) {
         const cardBtn = document.querySelector(`#slot-${cat} .oracle-card`);
-        if (cardBtn) cardBtn.classList.add('is-ready-flip');
+        if (cardBtn) {
+          cardBtn.classList.remove('is-entering');
+          cardBtn.classList.add('is-ready-flip');
+        }
       }
     }
   }
@@ -378,8 +393,12 @@
     const slot = document.getElementById(`slot-${cat}`);
     const cardBtn = slot.querySelector('.oracle-card');
     if (cardBtn) {
-      cardBtn.classList.remove('is-ready-flip');
+      cardBtn.classList.remove('is-entering', 'is-ready-flip');
       cardBtn.classList.add('is-flipped');
+      const front = cardBtn.querySelector('.card-front');
+      if (front) front.removeAttribute('aria-hidden');
+      const back = cardBtn.querySelector('.card-back');
+      if (back) back.setAttribute('aria-hidden', 'true');
       cardBtn.setAttribute('aria-label', `${card.name}，点击查看详情`);
       burstParticles(cardBtn, card.rarity);
     }
@@ -421,6 +440,7 @@
 
     els.revealAllBtn.hidden = true;
     els.shuffleBtn.hidden = true;
+    els.revealSigil.hidden = true;
     els.deckStage.classList.add('is-hidden');
     els.summaryBanner.hidden = false;
     setPrompt('轻点任意牌面可查看细节，或生成开饭签长图');
@@ -437,6 +457,7 @@
     state.verdict = null;
 
     resetSlots();
+    els.revealSigil.hidden = true;
     els.summaryBanner.hidden = true;
     els.revealAllBtn.hidden = true;
     els.shuffleBtn.hidden = false;

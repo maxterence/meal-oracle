@@ -737,19 +737,20 @@ a:focus-visible {
 
 .fan-card {
   position: absolute;
-  bottom: 10px;
+  bottom: 18px;
   left: 50%;
-  width: 82px;
-  height: 124px;
-  margin-left: -41px;
+  width: 72px;
+  height: 108px;
+  margin-left: -36px;
   border-radius: 10px;
-  border: 1.4px solid rgba(220, 186, 110, 0.82);
+  border: 1.4px solid rgba(220, 186, 110, 0.85);
   background: radial-gradient(circle at 50% 42%, #1d4f50 0%, #0d2729 66%, #07191a 100%);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
   padding: 0;
   overflow: hidden;
-  transform-origin: 50% 155%;
+  transform-origin: 50% 130%;
   transform:
+    translateX(var(--fx, 0px))
     rotate(var(--angle, 0deg))
     translateY(var(--lift, 0px));
   transition: transform 0.34s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.28s ease, box-shadow 0.24s ease;
@@ -757,15 +758,80 @@ a:focus-visible {
 
 .fan-card:hover:not(:disabled),
 .fan-card:focus-visible:not(:disabled) {
-  transform: rotate(var(--angle, 0deg)) translateY(calc(var(--lift, 0px) - 22px)) scale(1.06);
-  box-shadow: 0 16px 32px rgba(212, 175, 99, 0.36);
+  transform:
+    translateX(var(--fx, 0px))
+    rotate(var(--angle, 0deg))
+    translateY(calc(var(--lift, 0px) - 24px))
+    scale(1.08);
+  box-shadow: 0 16px 32px rgba(212, 175, 99, 0.42);
   z-index: 20;
 }
 
 .fan-card.is-picked {
   opacity: 0;
-  transform: rotate(var(--angle, 0deg)) translateY(-96px) scale(0.7);
+  transform:
+    translateX(var(--fx, 0px))
+    rotate(var(--angle, 0deg))
+    translateY(-96px)
+    scale(0.68);
   pointer-events: none;
+}
+
+/* 待翻牌时的星环提示 */
+.reveal-sigil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.reveal-sigil[hidden] {
+  display: none;
+}
+
+.reveal-sigil-ring {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(242, 213, 139, 0.45);
+  box-shadow: 0 0 28px rgba(212, 175, 99, 0.16), inset 0 0 22px rgba(212, 175, 99, 0.1);
+  background: radial-gradient(circle, rgba(212, 175, 99, 0.12), transparent 68%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-sigil-ring {
+    animation: sigilPulse 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes sigilPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.reveal-sigil-star {
+  font-size: 26px;
+  color: var(--gold-bright);
+  text-shadow: 0 0 14px rgba(242, 213, 139, 0.65);
+}
+
+.reveal-sigil-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(242, 213, 139, 0.86);
 }
 
 /* 结算卡片 */
@@ -862,17 +928,19 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding: 0 2px;
 }
 
 .filter-chip {
-  padding: 5px 11px;
+  padding: 5px 8.5px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
+  white-space: nowrap;
   background: rgba(11, 31, 33, 0.78);
   border: 1px solid rgba(212, 175, 99, 0.28);
-  color: rgba(248, 238, 217, 0.8);
+  color: rgba(248, 238, 217, 0.84);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -959,7 +1027,7 @@ a:focus-visible {
   text-align: center;
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  color: rgba(212, 175, 99, 0.52);
+  color: rgba(232, 206, 148, 0.78);
 }
 
 /* ── 翻牌粒子爆发层 ── */
@@ -1006,11 +1074,31 @@ a:focus-visible {
   color: var(--cream);
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 99, 0.48) rgba(6, 20, 21, 0.55);
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
   transition-duration: 0.28s;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
+}
+
+.oracle-dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.oracle-dialog::-webkit-scrollbar-track {
+  background: rgba(6, 20, 21, 0.55);
+  border-radius: 999px;
+}
+
+.oracle-dialog::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 99, 0.42);
+  border-radius: 999px;
+}
+
+.oracle-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 213, 139, 0.65);
 }
 
 @media (prefers-reduced-motion: no-preference) {
