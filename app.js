@@ -105,17 +105,18 @@
 
   function initDustMotes() {
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < 18; i += 1) {
+    for (let i = 0; i < 16; i += 1) {
       const mote = document.createElement('span');
       mote.className = 'dust-mote';
-      const size = 2 + Math.random() * 3.5;
-      mote.style.width = `${size.toFixed(1)}px`;
-      mote.style.height = `${size.toFixed(1)}px`;
+      const w = 7 + Math.random() * 6;
+      const h = w * 0.6;
+      mote.style.width = `${w.toFixed(1)}px`;
+      mote.style.height = `${h.toFixed(1)}px`;
       mote.style.left = `${(Math.random() * 100).toFixed(1)}%`;
       mote.style.top = `${(Math.random() * 100).toFixed(1)}%`;
-      mote.style.setProperty('--dur', `${(7 + Math.random() * 8).toFixed(1)}s`);
+      mote.style.setProperty('--dur', `${(7 + Math.random() * 7).toFixed(1)}s`);
       mote.style.setProperty('--delay', `${(Math.random() * -8).toFixed(1)}s`);
-      mote.style.setProperty('--dx', `${((Math.random() - 0.5) * 32).toFixed(0)}px`);
+      mote.style.setProperty('--dx', `${((Math.random() - 0.5) * 44).toFixed(0)}px`);
       mote.style.setProperty('--dy', `${(-18 - Math.random() * 34).toFixed(0)}px`);
       frag.appendChild(mote);
     }
@@ -247,7 +248,7 @@
     void els.deckStack.offsetWidth;
     els.deckStack.classList.add('is-shuffling');
     renderFilterBar();
-    setPrompt('星雾正在洗牌，请稍候…');
+    setPrompt('星樱魔法洗牌中，请稍候…');
 
     const shuffleMs = prefersReducedMotion() ? 160 : 900;
     later(() => {
@@ -360,10 +361,10 @@
     const count = rarity === 'ssr' ? 22 : rarity === 'rare' ? 12 : 6;
     const colors =
       rarity === 'ssr'
-        ? ['#fff6d2', '#f2d58b', '#e2aa3b']
+        ? ['#fff6d2', '#ffacd1', '#f7cf6c']
         : rarity === 'rare'
-          ? ['#a9e0d7', '#f2d58b', '#5da69a']
-          : ['#f2d58b', '#f8eed9'];
+          ? ['#e4d1ff', '#ffbcd9', '#b18ae8']
+          : ['#ffd8ea', '#ffe7a8'];
 
     for (let i = 0; i < count; i += 1) {
       const p = document.createElement('span');

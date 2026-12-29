@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#081a1b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2123'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d4af63' stroke-width='2'/%3E%3Cpath d='M36 19A14 14 0 1 0 36 45A10.5 10.5 0 1 1 36 19Z' fill='%23f2d58b'/%3E%3C/svg%3E">
-  <title>今日开饭牌 · 深夜食堂灵感牌阵</title>
+  <meta name="theme-color" content="#4a203e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23cc5988'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ffe6a8' stroke-width='2'/%3E%3Cpath d='M32 14 L36 27 L50 27 L39 36 L43 49 L32 41 L21 49 L25 36 L14 27 L28 27 Z' fill='%23fff2c9'/%3E%3C/svg%3E">
+  <title>今日开饭牌 · 星樱魔法灵感牌阵</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,26 +16,34 @@
   </div>
 
   <main class="stage" id="appStage">
-    <!-- Decorative celestial astrolabe ring behind table -->
+    <!-- Decorative sakura-gold magic circle behind table -->
     <div class="astrolabe-bg" aria-hidden="true">
       <svg viewBox="0 0 360 360" fill="none">
-        <circle cx="180" cy="180" r="168" stroke="rgba(212,175,99,0.16)" stroke-width="1"/>
-        <circle cx="180" cy="180" r="154" stroke="rgba(212,175,99,0.10)" stroke-width="0.8" stroke-dasharray="3 6"/>
-        <circle cx="180" cy="180" r="126" stroke="rgba(212,175,99,0.12)" stroke-width="0.8"/>
-        <path d="M180 12 V348 M12 180 H348" stroke="rgba(212,175,99,0.06)" stroke-width="0.8"/>
-        <path d="M180 28 L332 180 L180 332 L28 180 Z" stroke="rgba(212,175,99,0.09)" stroke-width="0.8"/>
-        <path d="M180 10 L183 22 L195 25 L183 28 L180 40 L177 28 L165 25 L177 22 Z" fill="rgba(212,175,99,0.28)"/>
-        <path d="M180 320 L182 330 L192 332 L182 334 L180 344 L178 334 L168 332 L178 330 Z" fill="rgba(212,175,99,0.22)"/>
+        <circle cx="180" cy="180" r="168" stroke="rgba(255,222,168,0.28)" stroke-width="1.2"/>
+        <circle cx="180" cy="180" r="154" stroke="rgba(255,190,218,0.20)" stroke-width="0.9" stroke-dasharray="4 6"/>
+        <circle cx="180" cy="180" r="136" stroke="rgba(255,222,168,0.18)" stroke-width="0.9"/>
+        <circle cx="180" cy="180" r="98" stroke="rgba(255,190,218,0.16)" stroke-width="0.9"/>
+        <!-- Original 6-point woven star magic circle -->
+        <polygon points="180,32 308,254 52,254" stroke="rgba(255,222,168,0.18)" stroke-width="1"/>
+        <polygon points="180,328 52,106 308,106" stroke="rgba(255,190,218,0.18)" stroke-width="1"/>
+        <path d="M180 12 V348 M12 180 H348" stroke="rgba(255,214,232,0.09)" stroke-width="0.8"/>
+        <path d="M180 10 L184 22 L196 26 L184 30 L180 42 L176 30 L164 26 L176 22 Z" fill="rgba(255,232,168,0.48)"/>
+        <path d="M180 318 L184 330 L196 334 L184 338 L180 350 L176 338 L164 334 L176 330 Z" fill="rgba(255,232,168,0.42)"/>
+        <circle cx="180" cy="180" r="7" fill="rgba(255,232,168,0.28)"/>
+        <circle cx="52" cy="106" r="4" fill="rgba(255,214,232,0.34)"/>
+        <circle cx="308" cy="106" r="4" fill="rgba(255,214,232,0.34)"/>
+        <circle cx="52" cy="254" r="4" fill="rgba(255,214,232,0.34)"/>
+        <circle cx="308" cy="254" r="4" fill="rgba(255,214,232,0.34)"/>
       </svg>
     </div>
 
     <!-- Top Header -->
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-crest" aria-hidden="true">✦</span>
+        <span class="brand-crest" aria-hidden="true">✿</span>
         <div>
           <h1 class="brand-title">今日开饭牌</h1>
-          <p class="brand-sub">深夜食堂 · 灵感三牌阵</p>
+          <p class="brand-sub">星樱食光 · 魔法三牌阵</p>
         </div>
       </div>
 

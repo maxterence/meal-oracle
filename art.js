@@ -23,7 +23,9 @@
   }
 
   function medallionBackdrop(card) {
-    const gold = '#c89e4c';
+    const gold = '#d89b4d';
+    const rose = '#e06d9f';
+    const lavender = '#9d76d8';
     const accent = card.accent || gold;
     if (card.rarity === 'ssr') {
       const rays = Array.from({ length: 12 }, (_, i) => {
@@ -32,45 +34,46 @@
         const y1 = (60 + Math.sin(a) * 40).toFixed(1);
         const x2 = (60 + Math.cos(a) * (i % 2 === 0 ? 52 : 46)).toFixed(1);
         const y2 = (60 + Math.sin(a) * (i % 2 === 0 ? 52 : 46)).toFixed(1);
-        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${gold}" stroke-width="1.3" opacity="0.78"/>`;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 2 === 0 ? gold : rose}" stroke-width="1.4" opacity="0.82"/>`;
       }).join('');
       return `
         <defs>
           <radialGradient id="g-${card.id}" cx="50%" cy="46%" r="52%">
-            <stop offset="0%" stop-color="#f7e2a8" stop-opacity="0.95"/>
-            <stop offset="55%" stop-color="${accent}" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#132a2c" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.96"/>
+            <stop offset="52%" stop-color="#ffbcd8" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#fce4ee" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <circle cx="60" cy="60" r="52" fill="url(#g-${card.id})"/>
         ${rays}
-        <circle cx="60" cy="60" r="41" fill="none" stroke="${gold}" stroke-width="1.4"/>
-        <circle cx="60" cy="60" r="36" fill="none" stroke="${gold}" stroke-width="0.7" stroke-dasharray="2 3"/>
-        ${spark(20, 26, 4.5, gold)}
-        ${spark(101, 30, 3.8, gold)}
-        ${spark(97, 94, 4, gold)}
+        <circle cx="60" cy="60" r="41" fill="none" stroke="${gold}" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="36" fill="none" stroke="${rose}" stroke-width="0.9" stroke-dasharray="2.5 3.5"/>
+        ${spark(20, 25, 4.8, gold)}
+        ${spark(101, 29, 4.2, rose)}
+        ${spark(96, 94, 4.4, gold)}
       `;
     }
     if (card.rarity === 'rare') {
       return `
         <defs>
           <radialGradient id="g-${card.id}" cx="50%" cy="48%" r="48%">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.30"/>
-            <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#dfd0ff" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#f7ecff" stop-opacity="0"/>
           </radialGradient>
         </defs>
         <circle cx="60" cy="60" r="46" fill="url(#g-${card.id})"/>
-        <path d="M24 68 A37 37 0 1 1 96 68" fill="none" stroke="${gold}" stroke-width="1.2" opacity="0.85"/>
-        <circle cx="60" cy="60" r="39" fill="none" stroke="${accent}" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
-        ${spark(24, 30, 3.5, gold)}
-        ${spark(97, 34, 3, accent)}
+        <path d="M24 68 A37 37 0 1 1 96 68" fill="none" stroke="${lavender}" stroke-width="1.3" opacity="0.82"/>
+        <circle cx="60" cy="60" r="39" fill="none" stroke="${rose}" stroke-width="1" stroke-dasharray="3 4" opacity="0.65"/>
+        ${spark(24, 29, 3.8, gold)}
+        ${spark(97, 33, 3.4, lavender)}
       `;
     }
     return `
-      <circle cx="60" cy="60" r="40" fill="${accent}" opacity="0.13"/>
-      <circle cx="60" cy="60" r="37" fill="none" stroke="${accent}" stroke-width="1" opacity="0.45"/>
-      <circle cx="60" cy="60" r="43" fill="none" stroke="#c89e4c" stroke-width="0.7" opacity="0.35"/>
-      ${spark(92, 28, 2.6, '#c89e4c')}
+      <circle cx="60" cy="60" r="41" fill="#f7b4cf" opacity="0.24"/>
+      <circle cx="60" cy="60" r="37" fill="none" stroke="${accent}" stroke-width="1" opacity="0.42"/>
+      <circle cx="60" cy="60" r="43" fill="none" stroke="${rose}" stroke-width="0.9" opacity="0.48"/>
+      ${spark(92, 27, 3, gold)}
+      ${spark(26, 92, 2.2, rose)}
     `;
   }
 
@@ -409,52 +412,78 @@
   function renderCardBackSVG() {
     backSeq += 1;
     const gradId = `foil-grad-${backSeq}`;
+    const softId = `blush-grad-${backSeq}`;
     return `
       <svg class="card-back-svg" viewBox="0 0 140 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f2d68d"/>
-            <stop offset="48%" stop-color="#c99f4f"/>
-            <stop offset="100%" stop-color="#f3dca0"/>
+            <stop offset="0%" stop-color="#fff1c4"/>
+            <stop offset="48%" stop-color="#e9b963"/>
+            <stop offset="100%" stop-color="#fff0c6"/>
           </linearGradient>
+          <radialGradient id="${softId}" cx="50%" cy="48%" r="48%">
+            <stop offset="0%" stop-color="#ffdce9" stop-opacity="0.46"/>
+            <stop offset="100%" stop-color="#cc5286" stop-opacity="0"/>
+          </radialGradient>
         </defs>
-        <rect x="6" y="6" width="128" height="198" rx="10" fill="none" stroke="url(#${gradId})" stroke-width="1.6"/>
-        <rect x="12" y="12" width="116" height="186" rx="7" fill="none" stroke="url(#${gradId})" stroke-width="0.7" opacity="0.75"/>
-        <path d="M12 28 L28 12 M128 28 L112 12 M12 182 L28 198 M128 182 L112 198" stroke="url(#${gradId})" stroke-width="1"/>
-        <circle cx="70" cy="105" r="40" fill="none" stroke="url(#${gradId})" stroke-width="1.1"/>
-        <circle cx="70" cy="105" r="32" fill="none" stroke="url(#${gradId})" stroke-width="0.7" stroke-dasharray="2.5 3.5"/>
-        <path d="M70 54 L84 105 L70 156 L56 105 Z" fill="none" stroke="url(#${gradId})" stroke-width="1.1"/>
-        <path d="M26 105 L70 91 L114 105 L70 119 Z" fill="none" stroke="url(#${gradId})" stroke-width="0.9" opacity="0.82"/>
-        <!-- Crescent moon + rising steam icon -->
-        <path d="M75 90 A16 16 0 1 0 75 120 A12 12 0 1 1 75 90 Z" fill="url(#${gradId})" opacity="0.92"/>
-        ${spark(70, 34, 5, '#e8c77b')}
-        ${spark(70, 176, 5, '#e8c77b')}
-        ${spark(31, 66, 2.8, '#e8c77b')}
-        ${spark(109, 144, 2.8, '#e8c77b')}
-        <circle cx="70" cy="105" r="3" fill="#f7e2a8"/>
+        <circle cx="70" cy="105" r="54" fill="url(#${softId})"/>
+        <!-- Double champagne-gold ornamental borders -->
+        <rect x="6" y="6" width="128" height="198" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="1.8"/>
+        <rect x="12" y="12" width="116" height="186" rx="7" fill="none" stroke="#ffd8e8" stroke-width="0.8" opacity="0.72"/>
+        <!-- Ribbon corner arcs -->
+        <path d="M12 30 Q30 30 30 12 M128 30 Q110 30 110 12 M12 180 Q30 180 30 198 M128 180 Q110 180 110 198" fill="none" stroke="url(#${gradId})" stroke-width="1.2"/>
+        <!-- Top & bottom crest diamonds -->
+        <circle cx="70" cy="28" r="10" fill="none" stroke="url(#${gradId})" stroke-width="1"/>
+        ${spark(70, 28, 5.5, '#fff1c4')}
+        <circle cx="70" cy="182" r="10" fill="none" stroke="url(#${gradId})" stroke-width="1"/>
+        ${spark(70, 182, 5.5, '#fff1c4')}
+        <!-- Celestial magic circle & winged emblem (original) -->
+        <circle cx="70" cy="105" r="39" fill="none" stroke="url(#${gradId})" stroke-width="1.2"/>
+        <circle cx="70" cy="105" r="32" fill="none" stroke="#ffd8e8" stroke-width="0.75" stroke-dasharray="2.5 3.5"/>
+        <!-- Stylized soft angel wings left & right -->
+        <path d="M35 104 C22 93, 18 82, 24 76 C33 78, 41 88, 47 96" fill="#ffe7f2" stroke="url(#${gradId})" stroke-width="1.1" opacity="0.92"/>
+        <path d="M33 109 C22 106, 20 99, 25 94 C31 94, 38 99, 43 104" fill="#ffd2e6" stroke="url(#${gradId})" stroke-width="0.9" opacity="0.86"/>
+        <path d="M105 104 C118 93, 122 82, 116 76 C107 78, 99 88, 93 96" fill="#ffe7f2" stroke="url(#${gradId})" stroke-width="1.1" opacity="0.92"/>
+        <path d="M107 109 C118 106, 120 99, 115 94 C109 94, 102 99, 97 104" fill="#ffd2e6" stroke="url(#${gradId})" stroke-width="0.9" opacity="0.86"/>
+        <!-- Center 5-petal sakura star crest -->
+        <g transform="translate(70,105)">
+          <ellipse cx="0" cy="-14" rx="5.6" ry="10.5" fill="#fff3f7" stroke="url(#${gradId})" stroke-width="0.9"/>
+          <ellipse cx="0" cy="-14" rx="5.6" ry="10.5" fill="#ffd8e8" stroke="url(#${gradId})" stroke-width="0.9" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-14" rx="5.6" ry="10.5" fill="#fff3f7" stroke="url(#${gradId})" stroke-width="0.9" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-14" rx="5.6" ry="10.5" fill="#ffd8e8" stroke="url(#${gradId})" stroke-width="0.9" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-14" rx="5.6" ry="10.5" fill="#fff3f7" stroke="url(#${gradId})" stroke-width="0.9" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="6" fill="url(#${gradId})"/>
+          <circle cx="0" cy="0" r="2.6" fill="#fff8df"/>
+        </g>
+        <!-- Vertical ornamental spear line -->
+        <path d="M70 42 V64 M70 146 V168" stroke="url(#${gradId})" stroke-width="1" stroke-linecap="round"/>
+        ${spark(28, 56, 3.2, '#fff1c4')}
+        ${spark(112, 56, 3.2, '#ffd8e8')}
+        ${spark(28, 154, 3.2, '#ffd8e8')}
+        ${spark(112, 154, 3.2, '#fff1c4')}
       </svg>
     `;
   }
 
   function renderLockedSVG(category) {
-    const stroke = '#8f7b55';
+    const stroke = '#f0a7c6';
     if (category === 'drink') {
       return `<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
-        <circle cx="40" cy="40" r="28" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
         <path d="M26 24 H54 L49 58 H31 Z" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
         <line x1="42" y1="15" x2="39" y2="44" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`;
     }
     if (category === 'side') {
       return `<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
-        <circle cx="40" cy="40" r="28" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
         <ellipse cx="40" cy="48" rx="22" ry="9" fill="none" stroke="${stroke}" stroke-width="2"/>
         <circle cx="34" cy="39" r="6" fill="none" stroke="${stroke}" stroke-width="1.8"/>
         <circle cx="46" cy="36" r="6" fill="none" stroke="${stroke}" stroke-width="1.8"/>
       </svg>`;
     }
     return `<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true">
-      <circle cx="40" cy="40" r="28" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+      <circle cx="40" cy="40" r="28" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
       <path d="M18 39 H62 C60 54 51 59 40 59 C29 59 20 54 18 39 Z" fill="none" stroke="${stroke}" stroke-width="2"/>
       <path d="M32 31 C30 26, 35 25, 33 21 M45 31 C43 26, 48 25, 46 21" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round"/>
     </svg>`;
