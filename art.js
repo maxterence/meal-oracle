@@ -92,7 +92,7 @@
           <circle cx="56" cy="53" r="2.2" fill="#4f8b55"/>
           <circle cx="72" cy="52" r="2" fill="#4f8b55"/>
           <circle cx="42" cy="55" r="1.9" fill="#4f8b55"/>
-          <path d="M24 60 H96 C94 82 79 90 60 90 C41 90 26 82 24 60 Z" fill="#1d3c3d" stroke="${ink}" stroke-width="2"/>
+          <path d="M24 60 H96 C94 82 79 90 60 90 C41 90 26 82 24 60 Z" fill="#a84b76" stroke="${ink}" stroke-width="2"/>
           <path d="M31 67 H89" stroke="${gold}" stroke-width="1.3" opacity="0.7"/>
           <line x1="74" y1="30" x2="94" y2="54" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"/>
         `;
@@ -119,7 +119,7 @@
       case 'main-04': // 鲜虾云吞面
         return `
           ${steam([54, 67], 23, c)}
-          <path d="M24 58 H96 C93 83 78 90 60 90 C42 90 27 83 24 58 Z" fill="#1b3c3f" stroke="${ink}" stroke-width="2"/>
+          <path d="M24 58 H96 C93 83 78 90 60 90 C42 90 27 83 24 58 Z" fill="#8c4c78" stroke="${ink}" stroke-width="2"/>
           <ellipse cx="60" cy="58" rx="33" ry="9" fill="#e9d29c" stroke="${ink}" stroke-width="1.6"/>
           <path d="M36 58 Q46 53 56 59 T78 57" fill="none" stroke="#f7e3ab" stroke-width="2.2"/>
           <path d="M40 53 Q47 41 56 53 Q48 60 40 53 Z" fill="#fff3e2" stroke="${ink}" stroke-width="1.4"/>
@@ -130,7 +130,7 @@
         `;
       case 'main-05': // 烤鸡腿能量碗
         return `
-          <path d="M24 56 H96 C93 81 78 90 60 90 C42 90 27 81 24 56 Z" fill="#2c4a3e" stroke="${ink}" stroke-width="2"/>
+          <path d="M24 56 H96 C93 81 78 90 60 90 C42 90 27 81 24 56 Z" fill="#9b4f78" stroke="${ink}" stroke-width="2"/>
           <circle cx="44" cy="52" r="10" fill="#5b9659" stroke="${ink}" stroke-width="1.5"/>
           <circle cx="74" cy="50" r="10" fill="#e29945" stroke="${ink}" stroke-width="1.5"/>
           <ellipse cx="59" cy="52" rx="13" ry="8" fill="#a86838" stroke="${ink}" stroke-width="1.6"/>
@@ -164,7 +164,7 @@
         return `
           ${steam([46, 60, 74], 19, gold)}
           <line x1="25" y1="36" x2="96" y2="30" stroke="#7d4a2c" stroke-width="3" stroke-linecap="round"/>
-          <path d="M22 57 H98 C95 83 80 91 60 91 C40 91 25 83 22 57 Z" fill="#1b2d31" stroke="${ink}" stroke-width="2"/>
+          <path d="M22 57 H98 C95 83 80 91 60 91 C40 91 25 83 22 57 Z" fill="#633252" stroke="${ink}" stroke-width="2"/>
           <ellipse cx="60" cy="57" rx="34" ry="10" fill="#f2e4c4" stroke="${ink}" stroke-width="1.6"/>
           <circle cx="46" cy="55" r="8" fill="#c27a4d" stroke="${ink}" stroke-width="1.5"/>
           <ellipse cx="68" cy="54" rx="7" ry="9" fill="#fffaf0" stroke="${ink}" stroke-width="1.4"/>
@@ -243,7 +243,7 @@
         `;
       case 'side-03': // 椒盐甜玉米
         return `
-          <ellipse cx="60" cy="68" rx="34" ry="16" fill="#1d3a3b" stroke="${ink}" stroke-width="2"/>
+          <ellipse cx="60" cy="68" rx="34" ry="16" fill="#8b4670" stroke="${ink}" stroke-width="2"/>
           <circle cx="44" cy="63" r="5.5" fill="#f0c854" stroke="${ink}" stroke-width="1.3"/>
           <circle cx="56" cy="58" r="5.5" fill="#e5b33d" stroke="${ink}" stroke-width="1.3"/>
           <circle cx="68" cy="60" r="5.5" fill="#f5d56c" stroke="${ink}" stroke-width="1.3"/>
@@ -281,7 +281,7 @@
         `;
       case 'side-07': // 藤椒麻辣鸭脖
         return `
-          <ellipse cx="60" cy="70" rx="35" ry="15" fill="#1e2d30" stroke="${gold}" stroke-width="1.6"/>
+          <ellipse cx="60" cy="70" rx="35" ry="15" fill="#693556" stroke="${gold}" stroke-width="1.6"/>
           <rect x="33" y="54" width="38" height="13" rx="6.5" fill="#9c322b" stroke="${ink}" stroke-width="1.8" transform="rotate(-14 52 60)"/>
           <rect x="46" y="61" width="38" height="13" rx="6.5" fill="#7d2520" stroke="${ink}" stroke-width="1.8" transform="rotate(8 65 67)"/>
           <circle cx="40" cy="52" r="2.2" fill="#e54d39"/>
@@ -301,7 +301,7 @@
         `;
       case 'side-09': // 炙烤明太子玉子烧
         return `
-          <ellipse cx="60" cy="76" rx="34" ry="11" fill="#1c393c" stroke="${gold}" stroke-width="1.4"/>
+          <ellipse cx="60" cy="76" rx="34" ry="11" fill="#7d4368" stroke="${gold}" stroke-width="1.4"/>
           <rect x="33" y="51" width="28" height="24" rx="7" fill="#f2c459" stroke="${ink}" stroke-width="1.8"/>
           <rect x="55" y="46" width="32" height="27" rx="8" fill="#f6cf70" stroke="${ink}" stroke-width="1.8"/>
           <path d="M62 56 Q71 50 80 56" fill="none" stroke="#d96747" stroke-width="4" stroke-linecap="round"/>
@@ -344,7 +344,7 @@
           <circle cx="52" cy="60" r="6" fill="#a8d483" stroke="${ink}" stroke-width="1.3"/>
           <circle cx="65" cy="68" r="6.5" fill="#9ec97a" stroke="${ink}" stroke-width="1.3"/>
           <circle cx="66" cy="53" r="5" fill="#b4dc92" stroke="${ink}" stroke-width="1.2"/>
-          <line x1="59" y1="19" x2="54" y2="74" stroke="#2c4e38" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="59" y1="19" x2="54" y2="74" stroke="#c97b9e" stroke-width="2.5" stroke-linecap="round"/>
         `;
       case 'drink-04': // 热红枣姜茶
         return `
@@ -374,7 +374,7 @@
           <circle cx="67" cy="60" r="4" fill="#df614e"/>
           <circle cx="55" cy="79" r="3" fill="#fffdf7" stroke="${ink}" stroke-width="0.9"/>
           <circle cx="66" cy="78" r="3" fill="#fffdf7" stroke="${ink}" stroke-width="0.9"/>
-          <line x1="65" y1="18" x2="60" y2="76" stroke="#2c4e38" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="65" y1="18" x2="60" y2="76" stroke="#c97b9e" stroke-width="2.6" stroke-linecap="round"/>
         `;
       case 'drink-07': // 芋泥波波鲜奶
         return `
