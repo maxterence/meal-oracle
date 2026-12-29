@@ -918,6 +918,7 @@ a:focus-visible {
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--cream-dim);
+  text-wrap: balance;
 }
 
 .summary-tags {
