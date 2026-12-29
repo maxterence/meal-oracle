@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#081a1b">
+  <title>今日开饭牌 · 深夜食堂灵感牌阵</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+    <div class="dust-layer" id="dustLayer"></div>
+  </div>
+
+  <main class="stage" id="appStage">
+    <!-- Decorative celestial astrolabe ring behind table -->
+    <div class="astrolabe-bg" aria-hidden="true">
+      <svg viewBox="0 0 360 360" fill="none">
+        <circle cx="180" cy="180" r="168" stroke="rgba(212,175,99,0.16)" stroke-width="1"/>
+        <circle cx="180" cy="180" r="154" stroke="rgba(212,175,99,0.10)" stroke-width="0.8" stroke-dasharray="3 6"/>
+        <circle cx="180" cy="180" r="126" stroke="rgba(212,175,99,0.12)" stroke-width="0.8"/>
+        <path d="M180 12 V348 M12 180 H348" stroke="rgba(212,175,99,0.06)" stroke-width="0.8"/>
+        <path d="M180 28 L332 180 L180 332 L28 180 Z" stroke="rgba(212,175,99,0.09)" stroke-width="0.8"/>
+        <path d="M180 10 L183 22 L195 25 L183 28 L180 40 L177 28 L165 25 L177 22 Z" fill="rgba(212,175,99,0.28)"/>
+        <path d="M180 320 L182 330 L192 332 L182 334 L180 344 L178 334 L168 332 L178 330 Z" fill="rgba(212,175,99,0.22)"/>
+      </svg>
+    </div>
+
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-crest" aria-hidden="true">✦</span>
+        <div>
+          <h1 class="brand-title">今日开饭牌</h1>
+          <p class="brand-sub">深夜食堂 · 灵感三牌阵</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="icon-chip dex-btn" id="dexBtn" aria-haspopup="dialog" aria-controls="dexDialog">
+          <span class="dex-glyph" aria-hidden="true">◈</span>
+          <span>图鉴</span>
+          <span class="dex-count" id="dexCount">0/30</span>
+        </button>
+        <button type="button" class="icon-btn" id="muteBtn" aria-label="切换音效" aria-pressed="false" title="音效开关">
+          <svg id="muteIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path class="wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path class="wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Hint -->
+    <section class="oracle-prompt" aria-live="polite">
+      <div class="prompt-divider" aria-hidden="true"></div>
+      <p class="prompt-text" id="promptText">默念此刻想吃的感觉，洗开三张灵感牌</p>
+      <div class="prompt-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- 3 Meal Slots -->
+    <section class="slots-area" aria-label="三牌阵槽位">
+      <div class="card-slot" data-slot="main" id="slot-main">
+        <div class="slot-label">主食</div>
+        <div class="slot-frame">
+          <span class="slot-rune" aria-hidden="true">Ⅰ</span>
+          <span class="slot-placeholder">待启封</span>
+        </div>
+        <div class="slot-card-anchor"></div>
+      </div>
+
+      <div class="card-slot" data-slot="side" id="slot-side">
+        <div class="slot-label">配菜</div>
+        <div class="slot-frame">
+          <span class="slot-rune" aria-hidden="true">Ⅱ</span>
+          <span class="slot-placeholder">待启封</span>
+        </div>
+        <div class="slot-card-anchor"></div>
+      </div>
+
+      <div class="card-slot" data-slot="drink" id="slot-drink">
+        <div class="slot-label">饮品</div>
+        <div class="slot-frame">
+          <span class="slot-rune" aria-hidden="true">Ⅲ</span>
+          <span class="slot-placeholder">待启封</span>
+        </div>
+        <div class="slot-card-anchor"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Table Center: Deck / Fan Spread / Summary Banner -->
+    <section class="table-center" id="tableCenter">
+      <!-- Ready / Shuffling / Picking Deck Area -->
+      <div class="deck-stage" id="deckStage">
+        <div class="deck-stack" id="deckStack" aria-hidden="true"></div>
+        <div class="fan-spread" id="fanSpread" role="group" aria-label="展开的灵感牌阵"></div>
+      </div>
+
+      <!-- Summary Banner (visible when all 3 revealed) -->
+      <article class="summary-banner" id="summaryBanner" hidden>
+        <div class="summary-kicker">✦ 今日开饭签已成 ✦</div>
+        <h2 class="summary-title" id="summaryTitle">—</h2>
+        <p class="summary-text" id="summaryText"></p>
+        <div class="summary-tags" id="summaryTags"></div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-gold" id="posterBtn">生成开饭签长图</button>
+          <div class="summary-sub-actions">
+            <button type="button" class="btn btn-ghost" id="rerollBtn">再抽一局</button>
+            <button type="button" class="btn btn-ghost" id="summaryDexBtn">翻看图鉴</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Controls Footer -->
+    <footer class="bottom-dock">
+      <div class="filter-bar" id="filterBar" role="group" aria-label="口味偏好"></div>
+
+      <div class="primary-controls" id="primaryControls">
+        <button type="button" class="btn btn-gold btn-main" id="shuffleBtn">
+          <span class="btn-ornament" aria-hidden="true">✦</span>
+          <span>开始洗牌</span>
+          <span class="btn-ornament" aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="btn btn-gold btn-main" id="revealAllBtn" hidden>
+          <span class="btn-ornament" aria-hidden="true">✧</span>
+          <span>一键全翻</span>
+          <span class="btn-ornament" aria-hidden="true">✧</span>
+        </button>
+      </div>
+
+      <p class="compliance-note">仅供娱乐与点餐灵感参考 · 本地收藏自动保存</p>
+    </footer>
+
+    <!-- Burst particle container -->
+    <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+  </main>
+
+  <!-- Native Dialog: Collection Dex -->
+  <dialog class="oracle-dialog dex-dialog" id="dexDialog" closedby="any" aria-labelledby="dexTitle">
+    <div class="dialog-head">
+      <div>
+        <h1 class="dialog-title" id="dexTitle">美食灵感图鉴</h1>
+        <p class="dialog-sub" id="dexSubtitle">已点亮 0 / 30 张牌</p>
+      </div>
+      <button type="button" class="dialog-close" id="dexCloseBtn" aria-label="关闭图鉴">✕</button>
+    </div>
+
+    <div class="dex-progress-wrap">
+      <div class="dex-progress-track">
+        <div class="dex-progress-fill" id="dexProgressFill" style="width: 0%"></div>
+      </div>
+      <div class="dex-rarity-stats" id="dexRarityStats"></div>
+    </div>
+
+    <div class="dex-tabs" id="dexTabs" role="tablist" aria-label="图鉴分类">
+      <button type="button" class="dex-tab is-active" role="tab" aria-selected="true" data-cat="all">全部</button>
+      <button type="button" class="dex-tab" role="tab" aria-selected="false" data-cat="main">主食</button>
+      <button type="button" class="dex-tab" role="tab" aria-selected="false" data-cat="side">配菜</button>
+      <button type="button" class="dex-tab" role="tab" aria-selected="false" data-cat="drink">饮品</button>
+    </div>
+
+    <div class="dex-grid" id="dexGrid"></div>
+  </dialog>
+
+  <!-- Native Dialog: Card Detail -->
+  <dialog class="oracle-dialog detail-dialog" id="detailDialog" closedby="any" aria-labelledby="detailTitle">
+    <button type="button" class="dialog-close detail-close" id="detailCloseBtn" aria-label="关闭卡牌详情">✕</button>
+    <div class="detail-content" id="detailContent"></div>
+  </dialog>
+
+  <!-- Native Dialog: Share Poster Preview -->
+  <dialog class="oracle-dialog poster-dialog" id="posterDialog" closedby="any" aria-labelledby="posterTitle">
+    <div class="dialog-head">
+      <div>
+        <h1 class="dialog-title" id="posterTitle">今日开饭签</h1>
+        <p class="dialog-sub">保存后可发到评论区和朋友比一比</p>
+      </div>
+      <button type="button" class="dialog-close" id="posterCloseBtn" aria-label="关闭海报预览">✕</button>
+    </div>
+    <div class="poster-preview-wrap">
+      <img id="posterImg" class="poster-img" alt="今日开饭签海报预览">
+    </div>
+    <div class="poster-actions">
+      <a id="posterDownloadBtn" class="btn btn-gold" download="今日开饭签.png">保存高清长图</a>
+      <p class="poster-hint">手机端也可直接长按图片或截图保存</p>
+    </div>
+  </dialog>
+
+  <script src="cards.js"></script>
+  <script src="store.js"></script>
+  <script src="art.js"></script>
+  <script src="audio.js"></script>
+  <script src="poster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
