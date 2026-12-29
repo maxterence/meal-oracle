@@ -418,21 +418,27 @@ a:focus-visible {
   padding: 0;
   background: transparent;
   transform-style: preserve-3d;
-  transition: transform 0.78s cubic-bezier(0.22, 1.18, 0.36, 1);
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.72s cubic-bezier(0.22, 1.15, 0.36, 1);
 }
 
 .oracle-card.is-entering {
-  animation: dealDrop 0.42s cubic-bezier(0.2, 0.9, 0.26, 1.08) both;
+  animation: dealDrop 0.4s cubic-bezier(0.2, 0.9, 0.26, 1.08) 1;
 }
 
 @keyframes dealDrop {
   from {
     opacity: 0;
-    transform: translateY(84px) scale(0.76) rotate(-6deg);
+    translate: 0 72px;
+    scale: 0.78;
+    rotate: -6deg;
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1) rotate(0deg);
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
   }
 }
 
@@ -448,17 +454,18 @@ a:focus-visible {
 
 @keyframes cardBeckon {
   0%, 100% {
-    transform: translateY(0);
+    translate: 0 0;
     filter: drop-shadow(0 0 8px rgba(212, 175, 99, 0.18));
   }
   50% {
-    transform: translateY(-4px);
+    translate: 0 -4px;
     filter: drop-shadow(0 0 18px rgba(242, 213, 139, 0.48));
   }
 }
 
 .oracle-card.is-flipped {
   transform: rotateY(180deg);
+  animation: none;
 }
 
 .card-face {
@@ -469,6 +476,7 @@ a:focus-visible {
   -webkit-backface-visibility: hidden;
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  transition: opacity 0.24s ease;
 }
 
 /* 牌背 */
@@ -478,6 +486,14 @@ a:focus-visible {
   border: 1.5px solid rgba(212, 175, 99, 0.72);
   display: grid;
   place-items: center;
+  transform: rotateY(0deg) translateZ(1px);
+  z-index: 2;
+}
+
+.oracle-card.is-flipped .card-back {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .card-back::after {
@@ -501,7 +517,7 @@ a:focus-visible {
 
 /* 牌面 */
 .card-front {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -513,6 +529,13 @@ a:focus-visible {
     radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.7), transparent 62%),
     linear-gradient(180deg, var(--parchment-top) 0%, var(--parchment-bot) 100%);
   border: 1.5px solid #c99e4d;
+  opacity: 0;
+  z-index: 1;
+}
+
+.oracle-card.is-flipped .card-front {
+  opacity: 1;
+  z-index: 3;
 }
 
 .card-front::before {

@@ -40,6 +40,7 @@
     deckStage: document.getElementById('deckStage'),
     deckStack: document.getElementById('deckStack'),
     fanSpread: document.getElementById('fanSpread'),
+    revealSigil: document.getElementById('revealSigil'),
     summaryBanner: document.getElementById('summaryBanner'),
     summaryTitle: document.getElementById('summaryTitle'),
     summaryText: document.getElementById('summaryText'),
